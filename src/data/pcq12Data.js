@@ -116,6 +116,14 @@ export const COURSES = [
     duration: '6 menit baca',
     points: 50,
     summary: 'Teknik memetakan Rencana B sebelum tenggat waktu mepet agar tidak panik saat ada kendala.',
+    steps: [
+      'Pilih satu target kerja minggu ini yang paling rentan tertunda oleh pihak lain.',
+      'Tuliskan satu hambatan paling mungkin terjadi (misalnya data terlambat atau revisi mendadak).',
+      'Siapkan dua jalur alternatif konkret yang bisa dieksekusi tanpa menunggu persetujuan panjang.',
+    ],
+    reflectionLabel: 'Catat 1 target & 2 jalur cadangan Anda minggu ini',
+    reflectionPlaceholder: 'Contoh: Presentasi Q4 — Rencana B: kirim ringkasan 1 halaman dulu bila data vendor belum masuk...',
+    quickDraft: 'Jika draf desain terlambat H-1, saya siapkan slide struktur data dulu agar rapat tetap berjalan.',
   },
   {
     id: 'c2',
@@ -124,6 +132,14 @@ export const COURSES = [
     duration: '8 menit video',
     points: 50,
     summary: 'Kerangka 3 poin untuk menyampaikan argumen kerja secara ringkas dan berbasis data.',
+    steps: [
+      'Buka dengan 1 kalimat konteks atau fakta utama yang disepakati semua divisi.',
+      'Ajukan 1 usulan spesifik beserta alasan dampaknya terhadap tenggat tim.',
+      'Tutup dengan pertanyaan konkret agar diskusi langsung mengarah pada keputusan.',
+    ],
+    reflectionLabel: 'Susun 1 kalimat pembuka untuk rapat Anda berikutnya',
+    reflectionPlaceholder: 'Contoh: Berdasarkan log minggu ini, ada 3 hambatan serah-terima yang bisa kita pangkas lewat...',
+    quickDraft: 'Berdasarkan data sprint minggu ini, saya usulkan pemisahan jadwal review agar serah-terima tepat waktu.',
   },
   {
     id: 'c3',
@@ -132,6 +148,14 @@ export const COURSES = [
     duration: '5 menit baca',
     points: 50,
     summary: 'Memisahkan evaluasi hasil kerja dari harga diri agar energi tidak habis oleh rasa kecewa.',
+    steps: [
+      'Ambil jeda 5 menit setelah menerima kritik tajam sebelum membalas pesan atau email.',
+      'Pisahkan kalimat umpan balik menjadi dua kolom: fakta perbaikan vs nada penyampaian.',
+      'Eksekusi satu perbaikan paling kecil terlebih dahulu untuk mengembalikan momentum fokus.',
+    ],
+    reflectionLabel: 'Tuliskan 1 kritik terakhir & langkah perbaikan pertamanya',
+    reflectionPlaceholder: 'Contoh: Revisi laporan terlalu panjang — langkah pertama: ringkas bagian eksekutif jadi 4 poin...',
+    quickDraft: 'Masukan klien soal alur terlalu padat saya pecah menjadi 2 opsi ringkas dan saya uji ulang besok pagi.',
   },
   {
     id: 'c4',
@@ -140,6 +164,14 @@ export const COURSES = [
     duration: '7 menit baca',
     points: 50,
     summary: 'Cara menilai ulang situasi kerja yang tidak pasti menjadi daftar hal yang masih bisa dikontrol.',
+    steps: [
+      'Buat dua daftar singkat: faktor di luar kendali dan faktor dalam kendali Anda hari ini.',
+      'Pilih satu keterampilan baru yang muncul akibat perubahan sistem atau alur kerja saat ini.',
+      'Catat satu kemajuan kecil sebelum pulang kerja untuk melatih perhatian pada progres nyata.',
+    ],
+    reflectionLabel: 'Catat 1 hal dalam kendali Anda & 1 peluang belajarnya',
+    reflectionPlaceholder: 'Contoh: Meski alur persetujuan berubah, saya bisa kuasai template pelacakan baru dalam 2 hari...',
+    quickDraft: 'Perubahan sistem pelaporan jadi kesempatan saya merapikan dokumentasi tim agar lebih mudah dilacak.',
   },
 ];
 
@@ -184,3 +216,31 @@ export const INITIAL_CHAT = [
     text: 'Halo! Saya sudah melihat ringkasan PCQ-12 Anda. Bagian mana dari pekerjaan minggu ini yang paling menguras energi Anda?',
   },
 ];
+
+export const COACH_SLOTS = [
+  'Selasa, 10:00 WIB',
+  'Kamis, 14:30 WIB',
+  'Jumat, 09:30 WIB',
+];
+
+export function generateCoachReply(userText, latestResult) {
+  const lower = userText.toLowerCase();
+  const lowestEntry = latestResult
+    ? Object.entries(latestResult.dimensions).sort((a, b) => a[1] - b[1])[0]
+    : ['hope', 3.5];
+  const lowestKey = lowestEntry[0];
+  const lowestScore = lowestEntry[1].toFixed(2);
+  const lowestDim = DIMENSIONS.find((d) => d.key === lowestKey) || DIMENSIONS[0];
+
+  if (lower.includes('revisi') || lower.includes('kritik') || lower.includes('fokus')) {
+    return `Saat revisi datang bertubi-tubi, pisahkan evaluasi hasil dari kapasitas diri Anda. Ambil jeda 5 menit, lalu pilih satu revisi terkecil untuk dituntaskan lebih dulu agar kontrol kerja kembali terasa.`;
+  }
+  if (lower.includes('target') || lower.includes('buntu') || lower.includes('macet')) {
+    return `Untuk kendala target, coba tulis 1 hambatan utamanya lalu siapkan 2 jalur cadangan yang bisa Anda mulai sendiri tanpa menunggu orang lain. Cara ini langsung menguatkan skor Hope Anda.`;
+  }
+  if (lower.includes('rapat') || lower.includes('tim') || lower.includes('yakin')) {
+    return `Sebelum rapat dimulai, ringkas argumen Anda jadi 1 data faktual dan 1 usulan langkah. Latihan persiapan singkat ini membantu pilar Efficacy (${lowestDim.clinical}) naik lebih stabil.`;
+  }
+
+  return `Terima kasih sudah berbagi. Melihat skor ${lowestDim.label} (${lowestDim.clinical}) Anda di ${lowestScore}/6.00, mari pecah situasi tersebut menjadi 1 langkah 10 menit yang sepenuhnya berada dalam kendali Anda hari ini.`;
+}

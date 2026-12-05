@@ -9,21 +9,153 @@
     --accent-hover: #3D5A4E;
     --accent-light: #EBF0ED;
     --text-primary: #1F2421;
-    --text-muted: #636A65;
+    --text-muted: #525954;
     --border-subtle: #DCD7CC;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html {
+    color-scheme: light;
+    scrollbar-color: #C7C1B4 #F6F5F1;
+    scrollbar-width: thin;
   }
 
   body {
     background-color: var(--canvas);
     color: var(--text-primary);
-    font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
-    selection-background-color: #4A6B5D;
-    selection-color: #FFFFFF;
+    caret-color: var(--accent);
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 
   ::selection {
     background: #4A6B5D;
     color: #FFFFFF;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+}
+
+.font-editorial {
+  font-family: 'Newsreader', Georgia, serif;
+}
+
+.font-mono-code {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFrameSettle {
+  from {
+    opacity: 0;
+    transform: scale(0.985) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes panelSwap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-copy {
+  animation: heroRise 620ms var(--ease-out-expo) both;
+}
+
+.animate-hero-delay-1 {
+  animation: heroRise 620ms var(--ease-out-expo) 90ms both;
+}
+
+.animate-hero-delay-2 {
+  animation: heroRise 620ms var(--ease-out-expo) 170ms both;
+}
+
+.animate-hero-frame {
+  animation: heroFrameSettle 760ms var(--ease-out-expo) 120ms both;
+}
+
+.animate-panel-swap {
+  animation: panelSwap 220ms var(--ease-out-expo) both;
+}
+
+.animate-toast-in {
+  animation: toastIn 200ms var(--ease-out-expo) both;
+}
+
+.btn-tactile {
+  transition: transform 140ms var(--ease-out-expo), background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-tactile:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-copy,
+  .animate-hero-delay-1,
+  .animate-hero-delay-2,
+  .animate-hero-frame,
+  .animate-panel-swap,
+  .animate-toast-in {
+    animation: none !important;
+  }
+
+  .btn-tactile:hover:not(:disabled),
+  .btn-tactile:active:not(:disabled) {
+    transform: none !important;
   }
 }
